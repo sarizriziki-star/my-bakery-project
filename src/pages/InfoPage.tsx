@@ -1,0 +1,15 @@
+import { ArrowRight, Instagram, MapPin, Phone } from "lucide-react"
+import { Link, useLocation } from "react-router-dom"
+import guidance from "@/data/guidance.json"
+
+const faqs = guidance.filter(item => item.group === "faq")
+const policies = guidance.filter(item => item.group === "policy")
+
+export default function InfoPage() {
+  const { pathname } = useLocation()
+  const path = pathname.replace(/^\//, "")
+  if (path === "about") return <section className="info-hero"><div className="container info-layout"><div><p className="eyebrow">OUR STORY · THIKA, KENYA</p><h1>Everyday moments deserve extraordinary treats.</h1><p>Grove Street Bakery began with a simple belief: the small moments deserve something lovely, too. We bring traditional baking craftsmanship together with modern creativity, making bakes that are as thoughtful in flavour as they are in presentation.</p><p>From a quiet morning cookie to a cake made for a milestone, each order is prepared with care in our Thika kitchen.</p><Link className="button button-dark" to="/classic">Find your favourite <ArrowRight size={16} /></Link></div><img src="/assets/bakery-craft.webp" alt="A baker's hands finishing fresh cinnamon rolls" /></div></section>
+  if (path === "contact") return <section className="section-space"><div className="container contact-layout"><div><p className="eyebrow">COME SAY HELLO</p><h1>Made in Thika.<br />Shared with care.</h1><p>We deliver around Thika and to selected Nairobi locations. Availability and delivery charges are confirmed at checkout.</p></div><div className="contact-card"><p><MapPin /> <span><strong>Our home</strong><br />Thika, Kenya<br /><small>Exact pickup address and hours are shared by the bakery when confirmed.</small></span></p><a href="tel:0718153387"><Phone /> <span><strong>Customer support</strong><br />0718 153 387</span></a><a href="https://instagram.com/groovestreetbakery_" target="_blank" rel="noreferrer"><Instagram /> <span><strong>Instagram</strong><br />@groovestreetbakery_</span></a><Link className="button button-dark" to="/classic">Browse the bakery <ArrowRight size={16} /></Link></div></div></section>
+  if (path === "faq") return <section className="section-space"><div className="container narrow-container"><p className="eyebrow">GOOD TO KNOW</p><h1 className="page-title">A few helpful answers.</h1><div className="faq-list">{faqs.map(item => <details key={item.title}><summary>{item.title}</summary><p>{item.body}</p></details>)}</div><Link className="text-link" to="/contact">Still have a question? Contact us <ArrowRight size={15} /></Link></div></section>
+  return <section className="section-space"><div className="container narrow-container"><p className="eyebrow">CLEAR, KIND & FAIR</p><h1 className="page-title">Ordering & policies.</h1><div className="policy-list">{policies.map(item => <section key={item.title}><h2>{item.title}</h2><p>{item.body}</p></section>)}</div><p className="policy-review">These policies are a starter draft for the bakery owner to review and customise.</p></div></section>
+}
