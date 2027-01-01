@@ -6,7 +6,7 @@ Built with **[Chantan](https://chantan.studio)** — describe what you want, the
 
 - **Edit this project:** [open it in Chantan](https://chantan.studio/dashboard/project/b3410e6b-bebd-4266-aee2-5c08d5d0926c)
 - **Live site:** [grove-street.chantan.one](https://grove-street.chantan.one)
-- **Repository:** `my-bakery-project` (private)
+- **Repository:** `sarizriziki-star/my-bakery-project` (private)
 
 ## How do I change this app?
 
@@ -22,7 +22,7 @@ You need [Node.js](https://nodejs.org) installed. Then:
 
 ```bash
 # 1. Clone this repository
-git clone https://github.com/<your-username>/my-bakery-project.git
+git clone https://github.com/sarizriziki-star/my-bakery-project.git
 
 # 2. Go into the folder
 cd my-bakery-project
